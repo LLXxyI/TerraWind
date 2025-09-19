@@ -27,7 +27,6 @@ model_static_info = {'ind_dir_u_1D': 0,
                      'ind_dir_v_1D': 1,
                      'new_topo_info': new_topo_info}
 wt_model = wt.WindTopo(n_channel_var, model_name, model_static_info)
-wt_model.load_state_dict(torch.load('model_save/WTA.pth'),strict=False)
 device_ids = [0, 1, 2, 3]
 user_in['wt_model'] = wt_model
 torch.backends.cudnn.benchmark = True

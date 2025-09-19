@@ -16,9 +16,7 @@ warnings.filterwarnings("ignore")
 def downscale(user_in):
     wt_model = user_in['wt_model']
     GraphNet = SAGE(in_feats=31,hid_feats=64,out_feats=128)
-    GraphNet.load_state_dict(torch.load('model_save/Graphnet.pth'),strict=False)
     AdaptNet = AN.adaptNet()
-    AdaptNet.load_state_dict(torch.load('model_save/AdaptNet.pth'),strict=False)
     ##测试阶段
     wt_model.eval()
     GraphNet.eval()
@@ -35,14 +33,14 @@ def downscale(user_in):
         features = torch.rand(10, 31)
         d_sample_graph = dgl.rand_graph(10, 10)
         f_sample_graph = dgl.rand_graph(10, 10)
-        graphnet_output = GraphNet(d_sample_graph,f_sample_graph,features)
+        graphnet_output = GraphNet(d_sample_graph, f_sample_graph, features)
         print(graphnet_output)
 
         y_hat, graphnet_output = y_hat.to("cpu"), graphnet_output[:1,:].to("cpu")
         example_d_degree = torch.rand(1, 1)
         example_f_degree = torch.rand(1, 1)
         new_topo = torch.rand(1, 6)
-        _,final_y = AdaptNet.predict(x,y_hat,graphnet_output,y,example_d_degree,example_f_degree,new_topo)
+        _,final_y = AdaptNet.predict(x, y_hat, graphnet_output, y,example_d_degree, example_f_degree, new_topo)
         print(final_y)
 
                                                 
